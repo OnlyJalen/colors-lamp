@@ -28,3 +28,5 @@ COLORS is a simple web application that allows users to view and add colors stor
 
 ## AI Usage
 ChatGPT was used to assist with repository organization, git commit best practices, and documentation formatting (per class policy).
+
+Repository organized into API/backend and public/frontend directories for clarity.
