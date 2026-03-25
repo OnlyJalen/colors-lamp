@@ -1,0 +1,35 @@
+@startuml
+left to right direction
+skinparam packageStyle rectangle
+skinparam actorStyle awesome
+
+title COLORS Web Application - Use Case Diagram
+
+actor User
+
+rectangle "COLORS Web Application" {
+  usecase "Log In" as UC_Login
+  usecase "Search Colors" as UC_Search
+  usecase "Add Color" as UC_Add
+  usecase "Log Out" as UC_Logout
+  usecase "Authenticate\nCredentials" as UC_Auth
+  usecase "Read Session\nCookie" as UC_ReadCookie
+  usecase "Save Session\nCookie" as UC_SaveCookie
+  usecase "Query User's\nColors" as UC_Query
+  usecase "Insert New\nColor" as UC_Insert
+}
+
+User --> UC_Login
+User --> UC_Search
+User --> UC_Add
+User --> UC_Logout
+
+UC_Login .> UC_Auth : <<include>>
+UC_Login .> UC_SaveCookie : <<include>>
+UC_Search .> UC_ReadCookie : <<include>>
+UC_Search .> UC_Query : <<include>>
+UC_Add .> UC_ReadCookie : <<include>>
+UC_Add .> UC_Insert : <<include>>
+UC_Logout .> UC_ReadCookie : <<include>>
+
+@enduml

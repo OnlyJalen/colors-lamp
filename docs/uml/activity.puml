@@ -1,0 +1,49 @@
+@startuml
+skinparam shadowing false
+skinparam activity {
+  BackgroundColor white
+  BorderColor black
+  ArrowColor black
+}
+
+title COLORS Web Application - Activity Diagram
+
+start
+:Open index.html;
+:Enter username and password;
+:Click "Do It";
+:JavaScript doLogin() sends POST\nrequest to Login.php;
+
+if (Credentials valid?) then (yes)
+  :Receive user id and name;
+  :saveCookie();
+  :Redirect to color.html;
+  :readCookie();
+
+  while (User continues using app?) is (yes)
+    if (Choose Search Color?) then (search)
+      :Enter search text;
+      :searchColor() sends POST\nrequest to SearchColors.php;
+      if (Matching colors found?) then (yes)
+        :Display list of colors;
+      else (no)
+        :Display "No Records Found";
+      endif
+    else (add)
+      :Enter new color;
+      :addColor() sends POST\nrequest to AddColor.php;
+      :Insert color into database;
+      :Display confirmation message;
+    endif
+  endwhile (no)
+
+  :Click "Log Out";
+  :Clear cookie;
+  :Redirect to index.html;
+  stop
+else (no)
+  :Display login error message;
+  stop
+endif
+
+@enduml

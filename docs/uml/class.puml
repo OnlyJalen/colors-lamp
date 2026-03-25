@@ -1,0 +1,90 @@
+@startuml
+left to right direction
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam linetype polyline
+skinparam ranksep 90
+skinparam nodesep 60
+
+ title COLORS Web Application - Class Diagram
+
+class "index.html" as IndexPage <<boundary>> {
+  +loginName : input
+  +loginPassword : input
+  +loginResult : span
+  +loginButton() : event
+}
+
+class "color.html" as ColorPage <<boundary>> {
+  +searchText : input
+  +colorText : input
+  +colorList : paragraph
+  +searchColorButton() : event
+  +addColorButton() : event
+  +logoutButton() : event
+}
+
+class "code.js" as CodeJS <<control>> {
+  -urlBase : string
+  -extension : string
+  -userId : int
+  -firstName : string
+  -lastName : string
+  --
+  +doLogin() : void
+  +saveCookie() : void
+  +readCookie() : void
+  +doLogout() : void
+  +addColor() : void
+  +searchColor() : void
+}
+
+class "Login.php" as LoginAPI <<control>> {
+  +getRequestInfo() : json
+  +returnWithInfo(...) : json
+  +returnWithError(err) : json
+}
+
+class "AddColor.php" as AddColorAPI <<control>> {
+  +getRequestInfo() : json
+  +returnWithError(err) : json
+}
+
+class "SearchColors.php" as SearchColorsAPI <<control>> {
+  +getRequestInfo() : json
+  +returnWithInfo(results) : json
+  +returnWithError(err) : json
+}
+
+class Database <<entity>> {
+  +connect() : mysqli
+}
+
+class Users <<entity>> {
+  +ID : int
+  +firstName : string
+  +lastName : string
+  +Login : string
+  +Password : string
+}
+
+class Colors <<entity>> {
+  +UserID : int
+  +Name : string
+}
+
+IndexPage --> CodeJS : calls doLogin()
+ColorPage --> CodeJS : calls readCookie(), searchColor(),\naddColor(), doLogout()
+
+CodeJS --> LoginAPI : POST /Login.php
+CodeJS --> AddColorAPI : POST /AddColor.php
+CodeJS --> SearchColorsAPI : POST /SearchColors.php
+
+LoginAPI --> Database : uses
+AddColorAPI --> Database : uses
+SearchColorsAPI --> Database : uses
+
+Database --> Users : queries
+Database --> Colors : queries / inserts
+Users --> Colors : 1 user owns 0..* colors
+@enduml
